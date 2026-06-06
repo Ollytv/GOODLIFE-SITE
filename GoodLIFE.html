@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GOODLIFE — Wear Your Vision</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;600&family=Inter:wght@300;400;500&family=Dancing+Script:wght@700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --gold:#f5c842;
+  --white:#ffffff;
+  --dark:#0a0a0a;
+  --mid:#111111;
+  --card:#181818;
+  --muted:#666;
+  --green:#1a3d2b;
+  --pink:#e91e8c;
+  --brown:#8b5e3c;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--dark);color:var(--white);font-family:'Inter',sans-serif;font-weight:300;overflow-x:hidden;}
+a{color:inherit;text-decoration:none;}
+
+/* GRID BG */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);
+  background-size:40px 40px;pointer-events:none;z-index:0;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.2rem 2.5rem;
+  background:rgba(10,10,10,0.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(245,200,66,0.15);
+}
+.nav-logo{
+  display:flex;flex-direction:column;line-height:1;
+}
+.nav-logo-main{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.8rem;letter-spacing:0.15em;color:var(--white);
+}
+.nav-logo-sub{
+  font-family:'Dancing Script',cursive;
+  font-size:0.7rem;color:var(--gold);letter-spacing:0.1em;
+}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{
+  font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--muted);transition:color .3s;
+}
+.nav-links a:hover{color:var(--gold);}
+.nav-right{display:flex;gap:1.5rem;align-items:center;}
+.nav-btn{
+  font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--muted);cursor:pointer;transition:color .3s;
+}
+.nav-btn:hover{color:var(--white);}
+.cart-btn{
+  background:var(--gold);color:var(--dark);
+  padding:0.5rem 1.2rem;
+  font-size:0.7rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;
+  cursor:pointer;transition:opacity .3s;
+}
+.cart-btn:hover{opacity:0.85;}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  padding:7rem 2rem 4rem;
+  position:relative;z-index:1;
+  overflow:hidden;
+}
+.hero-eyebrow{
+  font-family:'Dancing Script',cursive;
+  font-size:1.2rem;color:var(--gold);
+  margin-bottom:1rem;
+  opacity:0;animation:fadeUp .8s .2s forwards;
+}
+.hero-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(5rem,16vw,13rem);
+  letter-spacing:0.05em;line-height:0.9;
+  color:var(--white);
+  opacity:0;animation:fadeUp .8s .4s forwards;
+}
+.hero-title span{color:var(--gold);}
+.hero-sub{
+  font-size:0.85rem;letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--muted);margin:1.5rem 0 2.5rem;
+  opacity:0;animation:fadeUp .8s .6s forwards;
+}
+.hero-btns{
+  display:flex;gap:1rem;justify-content:center;
+  opacity:0;animation:fadeUp .8s .8s forwards;
+}
+.btn-primary{
+  background:var(--gold);color:var(--dark);
+  padding:.85rem 2.5rem;
+  font-size:0.72rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;
+  cursor:pointer;transition:transform .2s,opacity .2s;display:inline-block;
+}
+.btn-primary:hover{transform:translateY(-2px);opacity:.9;}
+.btn-outline{
+  border:1px solid rgba(255,255,255,0.25);
+  padding:.85rem 2.5rem;
+  font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;
+  cursor:pointer;transition:border-color .3s,color .3s;display:inline-block;
+}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+.hero-badge{
+  position:absolute;top:50%;right:5%;
+  transform:translateY(-50%);
+  width:100px;height:100px;
+  border-radius:16px;
+  background:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  opacity:.12;
+}
+.hero-badge-text{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:#000;letter-spacing:.05em;}
+.hero-scroll{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.4rem;
+  opacity:0;animation:fadeIn 1s 1.5s forwards;
+}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--gold),transparent);animation:pulse 2s infinite;}
+.scroll-txt{font-size:.6rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;}
+
+/* MARQUEE */
+.marquee-wrap{
+  position:relative;z-index:1;
+  padding:.9rem 0;
+  background:var(--gold);overflow:hidden;
+}
+.marquee-track{
+  display:flex;white-space:nowrap;
+  animation:marquee 20s linear infinite;
+}
+.marquee-item{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1rem;letter-spacing:.15em;color:var(--dark);
+  padding:0 2rem;
+}
+.marquee-sep{color:rgba(0,0,0,.4);padding:0 .5rem;}
+
+/* SECTIONS */
+section{position:relative;z-index:1;padding:6rem 2.5rem;}
+.sec-label{
+  font-family:'Dancing Script',cursive;
+  font-size:1rem;color:var(--gold);margin-bottom:.5rem;
+}
+.sec-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2.5rem,5vw,4rem);
+  letter-spacing:.08em;line-height:1;margin-bottom:.5rem;
+}
+.sec-header{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  padding-bottom:1.5rem;margin-bottom:3rem;
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+.view-all{
+  font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--muted);transition:color .3s;cursor:pointer;
+  display:flex;align-items:center;gap:.4rem;
+}
+.view-all:hover{color:var(--gold);}
+.view-all::after{content:'→';transition:transform .3s;}
+.view-all:hover::after{transform:translateX(4px);}
+
+/* PRODUCT GRID */
+.products-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+.product-card{
+  background:var(--card);
+  position:relative;overflow:hidden;cursor:pointer;
+  transition:transform .3s;
+  border:1px solid rgba(255,255,255,.05);
+}
+.product-card:hover{transform:translateY(-4px);}
+.product-img{
+  width:100%;aspect-ratio:1/1;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  background:#141414;
+}
+.product-img img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .4s ease;
+}
+.product-card:hover .product-img img{transform:scale(1.04);}
+/* Fallback cap illustration */
+.cap-preview{
+  width:75%;height:75%;
+  border-radius:4px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.1rem;letter-spacing:.1em;
+  color:rgba(255,255,255,.5);
+  flex-direction:column;gap:.5rem;
+}
+.product-badge-tag{
+  position:absolute;top:1rem;left:1rem;
+  background:var(--gold);color:var(--dark);
+  font-size:.6rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;
+  padding:.25rem .7rem;
+}
+.product-info{padding:1.2rem;}
+.product-name{
+  font-family:'Oswald',sans-serif;
+  font-size:1rem;font-weight:400;letter-spacing:.05em;
+  margin-bottom:.3rem;
+}
+.product-meta{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:.8rem;
+}
+.product-type{font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);}
+.product-price{
+  font-family:'Oswald',sans-serif;
+  font-size:1.1rem;color:var(--gold);
+}
+.color-dots{display:flex;gap:.4rem;margin-bottom:1rem;}
+.dot{width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(255,255,255,.15);cursor:pointer;}
+.dot.active{border-color:var(--gold);}
+.add-to-cart{
+  width:100%;padding:.7rem;
+  background:transparent;border:1px solid rgba(255,255,255,.15);
+  color:var(--white);font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;
+  cursor:pointer;transition:background .3s,border-color .3s;
+  font-family:'Inter',sans-serif;
+}
+.add-to-cart:hover{background:var(--gold);border-color:var(--gold);color:var(--dark);}
+.product-overlay{
+  position:absolute;inset:0;background:rgba(245,200,66,.06);
+  opacity:0;transition:opacity .3s;pointer-events:none;
+}
+.product-card:hover .product-overlay{opacity:1;}
+
+/* CAPS section */
+#caps{background:var(--mid);}
+
+/* ABOUT */
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:5rem;align-items:center;
+}
+.about-visual{
+  position:relative;height:480px;
+}
+.about-block{
+  position:absolute;
+  background:var(--card);
+  border:1px solid rgba(245,200,66,.1);
+}
+.ab-main{inset:0;}
+.ab-text{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+}
+.ab-big{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:9rem;color:rgba(245,200,66,.06);line-height:1;
+}
+.ab-brand{
+  font-family:'Dancing Script',cursive;
+  font-size:1.5rem;color:rgba(245,200,66,.4);
+}
+.ab-accent{
+  width:120px;height:140px;
+  right:-16px;bottom:-16px;
+  background:rgba(245,200,66,.05);
+  border-color:rgba(245,200,66,.2);
+}
+.about-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1rem;margin-top:2.5rem;
+  padding-top:2rem;
+  border-top:1px solid rgba(255,255,255,.07);
+}
+.stat-n{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2.8rem;color:var(--gold);line-height:1;margin-bottom:.3rem;
+}
+.stat-l{font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);}
+
+/* LOOKBOOK */
+#lookbook{background:var(--mid);}
+.lookbook-grid{
+  display:grid;
+  grid-template-columns:1.3fr 1fr 1fr;
+  gap:3px;
+}
+.look-item{
+  position:relative;background:var(--card);
+  aspect-ratio:3/4;overflow:hidden;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+.look-item:first-child{grid-row:span 2;aspect-ratio:auto;}
+.look-inner{
+  width:60%;height:65%;
+  display:flex;align-items:center;justify-content:center;
+}
+.look-inner img{width:100%;height:100%;object-fit:cover;}
+.look-cap{
+  width:80%;
+  display:flex;align-items:center;justify-content:center;
+}
+.look-cap img{width:100%;height:auto;object-fit:contain;}
+.look-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.85) 0%,transparent 55%);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:1.2rem;
+  transform:translateY(100%);transition:transform .4s ease;
+}
+.look-item:hover .look-overlay{transform:translateY(0);}
+.look-tag{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.2rem;}
+.look-name{font-family:'Oswald',sans-serif;font-size:1rem;}
+
+/* NEWSLETTER */
+.newsletter{
+  text-align:center;padding:7rem 2.5rem;
+  border-top:1px solid rgba(255,255,255,.05);
+}
+.newsletter h2{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(3rem,7vw,5rem);letter-spacing:.08em;margin-bottom:1rem;
+}
+.newsletter h2 span{color:var(--gold);}
+.newsletter p{color:var(--muted);font-size:.85rem;line-height:1.9;max-width:380px;margin:0 auto 2.5rem;}
+.email-form{
+  display:flex;max-width:420px;margin:0 auto;
+  border:1px solid rgba(245,200,66,.35);
+}
+.email-form input{
+  flex:1;background:transparent;border:none;outline:none;
+  padding:.9rem 1.2rem;color:var(--white);
+  font-family:'Inter',sans-serif;font-size:.85rem;
+}
+.email-form input::placeholder{color:var(--muted);}
+.email-form button{
+  background:var(--gold);border:none;
+  padding:.9rem 1.5rem;color:var(--dark);
+  font-size:.65rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  cursor:pointer;transition:opacity .3s;font-family:'Inter',sans-serif;
+}
+.email-form button:hover{opacity:.85;}
+
+/* FOOTER */
+footer{
+  background:#050505;padding:3.5rem 2.5rem 2rem;
+  border-top:1px solid rgba(255,255,255,.05);position:relative;z-index:1;
+}
+.footer-top{
+  display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;
+  gap:2.5rem;padding-bottom:2.5rem;
+  border-bottom:1px solid rgba(255,255,255,.06);margin-bottom:1.5rem;
+}
+.footer-brand-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.8rem;letter-spacing:.15em;margin-bottom:.3rem;
+}
+.footer-brand-tag{font-family:'Dancing Script',cursive;font-size:.9rem;color:var(--gold);margin-bottom:.8rem;}
+.footer-desc{font-size:.78rem;line-height:1.8;color:var(--muted);max-width:200px;}
+.footer-col-title{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}
+.footer-links{list-style:none;}
+.footer-links li{margin-bottom:.55rem;}
+.footer-links a{font-size:.8rem;color:var(--muted);transition:color .3s;}
+.footer-links a:hover{color:var(--white);}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:.65rem;letter-spacing:.1em;color:var(--muted);
+}
+.footer-credit{font-family:'Dancing Script',cursive;font-size:.85rem;color:rgba(255,255,255,.2);}
+
+/* NOTIFY TOAST */
+.toast{
+  position:fixed;bottom:2rem;right:2rem;
+  background:var(--gold);color:var(--dark);
+  padding:1rem 1.8rem;
+  font-size:.75rem;font-weight:600;letter-spacing:.1em;
+  z-index:999;
+  transform:translateY(100px);opacity:0;
+  transition:all .4s ease;
+}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* ANIMS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+.reveal{opacity:0;transform:translateY(35px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span class="nav-logo-main">GOODLIFE</span>
+    <span class="nav-logo-sub">Wear Your Vision</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#caps">Caps</a></li>
+    <li><a href="#tops">Tops</a></li>
+    <li><a href="#lookbook">Lookbook</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <div class="nav-right">
+    <span class="nav-btn">Search</span>
+    <span class="nav-btn cart-btn">Bag (0)</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">SS 2026 Collection</p>
+  <h1 class="hero-title">GOOD<span>LIFE</span></h1>
+  <p class="hero-sub">Wear Your Vision · Paradise Collection · 2026</p>
+  <div class="hero-btns">
+    <a href="#caps" class="btn-primary">Shop Caps</a>
+    <a href="#tops" class="btn-outline">Shop Tops</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span class="scroll-txt">Scroll</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">GOODLIFE</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">WEAR YOUR VISION</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">PARADISE COLLECTION</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">SS 2026</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">CADET CAPS</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">PACKET SHIRTS</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">GOODLIFE</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">WEAR YOUR VISION</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">PARADISE COLLECTION</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">SS 2026</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">CADET CAPS</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">PACKET SHIRTS</span><span class="marquee-sep">✦</span>
+  </div>
+</div>
+
+<!-- CAPS -->
+<section id="caps">
+  <div class="sec-header reveal">
+    <div>
+      <p class="sec-label">Headwear</p>
+      <h2 class="sec-title">CADET CAPS</h2>
+    </div>
+    <span class="view-all">View All</span>
+  </div>
+  <div class="products-grid reveal">
+
+    <!-- Cap 1: Forest Green -->
+    <div class="product-card">
+      <div class="product-img" style="background:#0f2218;">
+        <a href="https://ibb.co/x8mxLWqZ"><img src="https://i.ibb.co/VpHf9RY6/photo-3-2026-05-09-22-20-36-Copy-Copy.jpg" alt="photo 3 2026 05 09 22 20 36 Copy Copy" border="0" width="90%" style="filter:drop-shadow(0 8px 24px rgba(0,0,0,.5))"></a>
+          <ellipse cx="150" cy="210" rx="130" ry="18" fill="rgba(0,0,0,.3)"/>
+          <!-- brim -->
+          <ellipse cx="115" cy="205" rx="105" ry="14" fill="#112b1a"/>
+          <path d="M10 205 Q115 240 220 205" stroke="#1a3d26" stroke-width="2" fill="none"/>
+          <!-- studs on brim -->
+          <circle cx="60" cy="207" r="4" fill="#c8c8c8" opacity=".7"/>
+          <circle cx="85" cy="210" r="4" fill="#c8c8c8" opacity=".7"/>
+          <circle cx="110" cy="212" r="4" fill="#c8c8c8" opacity=".7"/>
+          <circle cx="135" cy="212" r="4" fill="#c8c8c8" opacity=".7"/>
+          <circle cx="158" cy="210" r="4" fill="#c8c8c8" opacity=".7"/>
+          <circle cx="180" cy="207" r="4" fill="#c8c8c8" opacity=".7"/>
+          <!-- body -->
+          <rect x="30" y="80" width="220" height="130" rx="6" fill="#1a3d26"/>
+          <rect x="30" y="80" width="220" height="130" rx="6" fill="url(#capGrad1)"/>
+          <!-- top flat -->
+          <rect x="30" y="60" width="220" height="30" rx="4" fill="#142e1e"/>
+          <!-- seam lines -->
+          <line x1="150" y1="60" x2="150" y2="205" stroke="#0f2218" stroke-width="1.5" opacity=".5"/>
+          <line x1="90" y1="62" x2="85" y2="205" stroke="#0f2218" stroke-width="1" opacity=".4"/>
+          <!-- distressed fringe on brim -->
+          <path d="M25 198 Q35 188 25 178" stroke="#8faf9a" stroke-width="1.5" fill="none" opacity=".5"/>
+          <path d="M35 200 Q42 190 35 180" stroke="#8faf9a" stroke-width="1.5" fill="none" opacity=".4"/>
+          <path d="M195 198 Q205 190 198 180" stroke="#8faf9a" stroke-width="1.5" fill="none" opacity=".4"/>
+          <path d="M207 196 Q215 187 210 177" stroke="#8faf9a" stroke-width="1.5" fill="none" opacity=".3"/>
+          <!-- patch -->
+          <rect x="65" y="105" width="110" height="75" rx="4" fill="#0a1f10" opacity=".8"/>
+          <rect x="67" y="107" width="106" height="71" rx="3" stroke="#888" stroke-width="1.5" fill="none" opacity=".6"/>
+          <text x="120" y="145" text-anchor="middle" font-family="serif" font-size="20" font-weight="bold" fill="white" opacity=".9">GOOD</text>
+          <text x="120" y="168" text-anchor="middle" font-family="serif" font-size="20" font-weight="bold" fill="white" opacity=".9">LIFE</text>
+          <!-- Paradise side text -->
+          <text x="220" y="155" text-anchor="middle" font-family="cursive" font-size="10" fill="white" opacity=".7">Paradise</text>
+          <defs>
+            <linearGradient id="capGrad1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1f4a2e"/>
+              <stop offset="1" stop-color="#0f2218"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="product-badge-tag">New</span>
+      </div>
+      <div class="product-info">
+        <p class="product-name">Good Life Cadet Cap</p>
+        <div class="product-meta">
+          <span class="product-type">Forest Green</span>
+          <span class="product-price">₦25,000</span>
+        </div>
+        <div class="color-dots">
+          <div class="dot active" style="background:#1a3d26;" title="Forest Green"></div>
+          <div class="dot" style="background:#111;" title="Black"></div>
+          <div class="dot" style="background:#e91e8c;" title="Hot Pink"></div>
+        </div>
+        <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+      </div>
+      <div class="product-overlay"></div>
+    </div>
+
+    <!-- Cap 2: Black -->
+    <div class="product-card">
+      <div class="product-img" style="background:#0d0d0d;">
+        <img src="https://i.ibb.co/4n7vhMBq/photo-1-2026-03-29-00-49-34-Copy.jpg" alt="photo 1 2026 03 29 00 49 34 Copy" border="0" width="90%" style="filter:drop-shadow(0 8px 24px rgba(0,0,0,.6))">
+          <ellipse cx="150" cy="210" rx="130" ry="18" fill="rgba(0,0,0,.4)"/>
+          <ellipse cx="115" cy="205" rx="105" ry="14" fill="#0a0a0a"/>
+          <path d="M10 205 Q115 240 220 205" stroke="#222" stroke-width="2" fill="none"/>
+          <circle cx="60" cy="207" r="4" fill="#c8c8c8" opacity=".7"/>
+          <circle cx="85" cy="210" r="4" fill="#c8c8c8" opacity=".7"/>
+          <circle cx="110" cy="212" r="4" fill="#c8c8c8" opacity=".7"/>
+          <circle cx="135" cy="212" r="4" fill="#c8c8c8" opacity=".7"/>
+          <circle cx="158" cy="210" r="4" fill="#c8c8c8" opacity=".7"/>
+          <circle cx="180" cy="207" r="4" fill="#c8c8c8" opacity=".7"/>
+          <rect x="30" y="80" width="220" height="130" rx="6" fill="#1a1a1a"/>
+          <rect x="30" y="60" width="220" height="30" rx="4" fill="#111"/>
+          <line x1="150" y1="60" x2="150" y2="205" stroke="#0a0a0a" stroke-width="1.5" opacity=".5"/>
+          <path d="M25 198 Q35 188 25 178" stroke="#555" stroke-width="1.5" fill="none" opacity=".5"/>
+          <path d="M35 200 Q42 190 35 180" stroke="#555" stroke-width="1.5" fill="none" opacity=".4"/>
+          <path d="M195 198 Q205 190 198 180" stroke="#555" stroke-width="1.5" fill="none" opacity=".4"/>
+          <rect x="65" y="105" width="110" height="75" rx="4" fill="#0a0a0a" opacity=".9"/>
+          <rect x="67" y="107" width="106" height="71" rx="3" stroke="#666" stroke-width="1.5" fill="none" opacity=".7"/>
+          <text x="120" y="145" text-anchor="middle" font-family="serif" font-size="20" font-weight="bold" fill="white" opacity=".95">GOOD</text>
+          <text x="120" y="168" text-anchor="middle" font-family="serif" font-size="20" font-weight="bold" fill="white" opacity=".95">LIFE</text>
+          <text x="220" y="155" text-anchor="middle" font-family="cursive" font-size="10" fill="white" opacity=".7">Paradise</text>
+      </img>
+      </div>
+      <div class="product-info">
+        <p class="product-name">Good Life Cadet Cap</p>
+        <div class="product-meta">
+          <span class="product-type">Jet Black</span>
+          <span class="product-price">₦25,000</span>
+        </div>
+        <div class="color-dots">
+          <div class="dot" style="background:#1a3d26;" title="Forest Green"></div>
+          <div class="dot active" style="background:#111;" title="Black"></div>
+          <div class="dot" style="background:#e91e8c;" title="Hot Pink"></div>
+        </div>
+        <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+      </div>
+      <div class="product-overlay"></div>
+    </div>
+
+    <!-- Cap 3: Hot Pink -->
+    <div class="product-card">
+      <div class="product-img" style="background:#1a0013;">
+        <img src="https://i.ibb.co/V0R7Y2kW/photo-1-2026-05-09-22-20-36-Copy.jpg" alt="photo 1 2026 05 09 22 20 36 Copy" border="0" width="90%" style="filter:drop-shadow(0 8px 24px rgba(233,30,140,.2))">
+          <ellipse cx="150" cy="210" rx="130" ry="18" fill="rgba(0,0,0,.3)"/>
+          <ellipse cx="115" cy="205" rx="105" ry="14" fill="#9c0f60"/>
+          <path d="M10 205 Q115 240 220 205" stroke="#c21878" stroke-width="2" fill="none"/>
+          <circle cx="60" cy="207" r="4" fill="#e8e8e8" opacity=".8"/>
+          <circle cx="85" cy="210" r="4" fill="#e8e8e8" opacity=".8"/>
+          <circle cx="110" cy="212" r="4" fill="#e8e8e8" opacity=".8"/>
+          <circle cx="135" cy="212" r="4" fill="#e8e8e8" opacity=".8"/>
+          <circle cx="158" cy="210" r="4" fill="#e8e8e8" opacity=".8"/>
+          <circle cx="180" cy="207" r="4" fill="#e8e8e8" opacity=".8"/>
+          <rect x="30" y="80" width="220" height="130" rx="6" fill="#e91e8c"/>
+          <rect x="30" y="60" width="220" height="30" rx="4" fill="#c0167a"/>
+          <line x1="150" y1="60" x2="150" y2="205" stroke="#9c0f60" stroke-width="1.5" opacity=".5"/>
+          <path d="M25 198 Q35 188 25 178" stroke="#ffaadd" stroke-width="1.5" fill="none" opacity=".5"/>
+          <path d="M35 200 Q42 190 35 180" stroke="#ffaadd" stroke-width="1.5" fill="none" opacity=".4"/>
+          <path d="M195 198 Q205 190 198 180" stroke="#ffaadd" stroke-width="1.5" fill="none" opacity=".4"/>
+          <rect x="65" y="105" width="110" height="75" rx="4" fill="rgba(0,0,0,.4)"/>
+          <rect x="67" y="107" width="106" height="71" rx="3" stroke="#ffaadd" stroke-width="1.5" fill="none" opacity=".7"/>
+          <text x="120" y="145" text-anchor="middle" font-family="serif" font-size="20" font-weight="bold" fill="white">GOOD</text>
+          <text x="120" y="168" text-anchor="middle" font-family="serif" font-size="20" font-weight="bold" fill="white">LIFE</text>
+          <text x="220" y="155" text-anchor="middle" font-family="cursive" font-size="10" fill="white" opacity=".8">Paradise</text>
+        </svg>
+        <span class="product-badge-tag" style="background:var(--pink);">Hot</span>
+      </div>
+      <div class="product-info">
+        <p class="product-name">Good Life Cadet Cap</p>
+        <div class="product-meta">
+          <span class="product-type">Hot Pink</span>
+          <span class="product-price">₦25,000</span>
+        </div>
+        <div class="color-dots">
+          <div class="dot" style="background:#1a3d26;" title="Forest Green"></div>
+          <div class="dot" style="background:#111;" title="Black"></div>
+          <div class="dot active" style="background:#e91e8c;" title="Hot Pink"></div>
+        </div>
+        <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+      </div>
+      <div class="product-overlay"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TOPS -->
+<section id="tops" style="background:var(--dark);">
+  <div class="sec-header reveal">
+    <div>
+      <p class="sec-label">Apparel</p>
+      <h2 class="sec-title">PACKET SHIRTS</h2>
+    </div>
+    <span class="view-all">View All</span>
+  </div>
+  <div class="products-grid reveal">
+
+    <!-- Shirt 1: Brown -->
+    <div class="product-card">
+      <div class="product-img" style="background:#1a0f06;">
+        <img src="https://i.ibb.co/dvqhz7s/photo-3-2026-03-29-00-59-11-Copy.jpg" width="85%" style="filter:drop-shadow(0 8px 24px rgba(0,0,0,.5))">
+          <!-- shirt body -->
+          <path d="M60 80 L30 130 L70 145 L70 280 L230 280 L230 145 L270 130 L240 80 L200 100 L200 80 L100 80 L100 100 Z" fill="#8b5e3c"/>
+          <!-- collar -->
+          <path d="M100 80 L130 110 L150 95 L170 110 L200 80" fill="#7a5235" stroke="#6b4829" stroke-width="1"/>
+          <!-- label at neck -->
+          <rect x="138" y="78" width="24" height="14" rx="2" fill="white" opacity=".8"/>
+          <!-- buttons -->
+          <circle cx="150" cy="130" r="5" fill="#6b4829" stroke="#5a3c20" stroke-width="1"/>
+          <circle cx="150" cy="158" r="5" fill="#6b4829" stroke="#5a3c20" stroke-width="1"/>
+          <circle cx="150" cy="186" r="5" fill="#6b4829" stroke="#5a3c20" stroke-width="1"/>
+          <circle cx="150" cy="214" r="5" fill="#6b4829" stroke="#5a3c20" stroke-width="1"/>
+          <circle cx="150" cy="242" r="5" fill="#6b4829" stroke="#5a3c20" stroke-width="1"/>
+          <!-- GOOD LIFE text -->
+          <text x="105" y="140" font-family="Impact, sans-serif" font-size="22" fill="white" opacity=".9" letter-spacing="1">GOOD LIFE</text>
+          <!-- palm tree outline lower left -->
+          <g opacity=".7" transform="translate(62,170) scale(0.55)">
+            <line x1="40" y1="200" x2="40" y2="80" stroke="white" stroke-width="3"/>
+            <path d="M40 80 Q10 50 -10 30" stroke="white" stroke-width="2" fill="none"/>
+            <path d="M40 80 Q70 45 85 20" stroke="white" stroke-width="2" fill="none"/>
+            <path d="M40 90 Q5 70 -15 60" stroke="white" stroke-width="2" fill="none"/>
+            <path d="M40 90 Q75 65 90 50" stroke="white" stroke-width="2" fill="none"/>
+            <path d="M40 100 Q15 95 0 100" stroke="white" stroke-width="2" fill="none"/>
+            <ellipse cx="40" cy="210" rx="20" ry="6" fill="white" opacity=".3"/>
+          </g>
+          <!-- shade -->
+          <path d="M60 80 L30 130 L70 145 L70 150" fill="rgba(0,0,0,.1)"/>
+          <path d="M240 80 L270 130 L230 145 L230 150" fill="rgba(0,0,0,.1)"/>
+        </svg>
+        <span class="product-badge-tag">Bestseller</span>
+      </div>
+      <div class="product-info">
+        <p class="product-name">Good Life Packet Shirt</p>
+        <div class="product-meta">
+          <span class="product-type">Caramel Brown · Front & Back</span>
+          <span class="product-price">₦50,000</span>
+        </div>
+        <div class="color-dots">
+          <div class="dot active" style="background:#8b5e3c;"></div>
+          <div class="dot" style="background:#111;"></div>
+          <div class="dot" style="background:#f0f0f0;border-color:rgba(255,255,255,.4);"></div>
+        </div>
+        <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+      </div>
+      <div class="product-overlay"></div>
+    </div>
+
+    <!-- Shirt 2: Black -->
+    <div class="product-card">
+      <div class="product-img" style="background:#080808;">
+        <svg viewBox="0 0 300 320" xmlns="http://www.w3.org/2000/svg" width="85%" style="filter:drop-shadow(0 8px 24px rgba(0,0,0,.6))">
+          <path d="M60 80 L30 130 L70 145 L70 280 L230 280 L230 145 L270 130 L240 80 L200 100 L200 80 L100 80 L100 100 Z" fill="#1a1a1a"/>
+          <path d="M100 80 L130 110 L150 95 L170 110 L200 80" fill="#111" stroke="#0a0a0a" stroke-width="1"/>
+          <rect x="138" y="78" width="24" height="14" rx="2" fill="white" opacity=".6"/>
+          <circle cx="150" cy="130" r="5" fill="#333" stroke="#222" stroke-width="1"/>
+          <circle cx="150" cy="158" r="5" fill="#333" stroke="#222" stroke-width="1"/>
+          <circle cx="150" cy="186" r="5" fill="#333" stroke="#222" stroke-width="1"/>
+          <circle cx="150" cy="214" r="5" fill="#333" stroke="#222" stroke-width="1"/>
+          <circle cx="150" cy="242" r="5" fill="#333" stroke="#222" stroke-width="1"/>
+          <!-- rhinestone GOOD LIFE -->
+          <text x="90" y="140" font-family="Impact, sans-serif" font-size="22" fill="none" stroke="white" stroke-width=".8" opacity=".9" letter-spacing="2">GOOD LIFE</text>
+          <g opacity=".6" transform="translate(62,170) scale(0.55)">
+            <line x1="40" y1="200" x2="40" y2="80" stroke="white" stroke-width="3"/>
+            <path d="M40 80 Q10 50 -10 30" stroke="white" stroke-width="2" fill="none"/>
+            <path d="M40 80 Q70 45 85 20" stroke="white" stroke-width="2" fill="none"/>
+            <path d="M40 90 Q5 70 -15 60" stroke="white" stroke-width="2" fill="none"/>
+            <path d="M40 90 Q75 65 90 50" stroke="white" stroke-width="2" fill="none"/>
+            <path d="M40 100 Q15 95 0 100" stroke="white" stroke-width="2" fill="none"/>
+          </g>
+          <path d="M60 80 L30 130 L70 145 L70 150" fill="rgba(0,0,0,.15)"/>
+        </svg>
+      </div>
+      <div class="product-info">
+        <p class="product-name">Good Life Packet Shirt</p>
+        <div class="product-meta">
+          <span class="product-type">Jet Black · Rhinestone</span>
+          <span class="product-price">₦50,000</span>
+        </div>
+        <div class="color-dots">
+          <div class="dot" style="background:#8b5e3c;"></div>
+          <div class="dot active" style="background:#111;"></div>
+          <div class="dot" style="background:#f0f0f0;border-color:rgba(255,255,255,.4);"></div>
+        </div>
+        <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+      </div>
+      <div class="product-overlay"></div>
+    </div>
+
+    <!-- Shirt 3: White -->
+    <div class="product-card">
+      <div class="product-img" style="background:#1a1a1a;">
+        <svg viewBox="0 0 300 320" xmlns="http://www.w3.org/2000/svg" width="85%" style="filter:drop-shadow(0 8px 24px rgba(0,0,0,.5))">
+          <path d="M60 80 L30 130 L70 145 L70 280 L230 280 L230 145 L270 130 L240 80 L200 100 L200 80 L100 80 L100 100 Z" fill="#f0f0f0"/>
+          <path d="M100 80 L130 110 L150 95 L170 110 L200 80" fill="#e0e0e0" stroke="#ccc" stroke-width="1"/>
+          <rect x="138" y="78" width="24" height="14" rx="2" fill="#222" opacity=".8"/>
+          <circle cx="150" cy="130" r="5" fill="#ccc" stroke="#bbb" stroke-width="1"/>
+          <circle cx="150" cy="158" r="5" fill="#ccc" stroke="#bbb" stroke-width="1"/>
+          <circle cx="150" cy="186" r="5" fill="#ccc" stroke="#bbb" stroke-width="1"/>
+          <circle cx="150" cy="214" r="5" fill="#ccc" stroke="#bbb" stroke-width="1"/>
+          <circle cx="150" cy="242" r="5" fill="#ccc" stroke="#bbb" stroke-width="1"/>
+          <text x="98" y="140" font-family="Impact, sans-serif" font-size="22" fill="none" stroke="#222" stroke-width="1.5" letter-spacing="2">GOOD LIFE</text>
+          <g opacity=".5" transform="translate(62,170) scale(0.55)">
+            <line x1="40" y1="200" x2="40" y2="80" stroke="#222" stroke-width="3"/>
+            <path d="M40 80 Q10 50 -10 30" stroke="#222" stroke-width="2" fill="none"/>
+            <path d="M40 80 Q70 45 85 20" stroke="#222" stroke-width="2" fill="none"/>
+            <path d="M40 90 Q5 70 -15 60" stroke="#222" stroke-width="2" fill="none"/>
+            <path d="M40 90 Q75 65 90 50" stroke="#222" stroke-width="2" fill="none"/>
+          </g>
+          <path d="M60 80 L30 130 L70 145 L70 150" fill="rgba(0,0,0,.05)"/>
+        </svg>
+        <span class="product-badge-tag" style="background:#222;color:white;">Clean</span>
+      </div>
+      <div class="product-info">
+        <p class="product-name">Good Life Packet Shirt</p>
+        <div class="product-meta">
+          <span class="product-type">Pure White · Outline</span>
+          <span class="product-price">₦50,000</span>
+        </div>
+        <div class="color-dots">
+          <div class="dot" style="background:#8b5e3c;"></div>
+          <div class="dot" style="background:#111;"></div>
+          <div class="dot active" style="background:#f0f0f0;border-color:rgba(255,255,255,.6);"></div>
+        </div>
+        <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+      </div>
+      <div class="product-overlay"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="background:var(--mid);">
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-block ab-main">
+        <div class="ab-text">
+          <p class="ab-big">GL</p>
+          <p class="ab-brand">Wear Your Vision</p>
+        </div>
+      </div>
+      <div class="about-block ab-accent"></div>
+    </div>
+    <div class="reveal">
+      <p class="sec-label">Our Story</p>
+      <h2 class="sec-title">PARADISE<br/>STARTS<br/>WITH YOU</h2>
+      <p style="font-size:.88rem;line-height:2;color:var(--muted);margin:1.5rem 0 2rem;">
+        GOODLIFE was built for those who move with purpose and dress with intention. Every cap, every shirt is a statement — handcrafted with premium materials, finished with rhinestone detail and distressed edges that tell your story.
+        <br/><br/>
+        From the streets to the beach, from Lagos to the world — wear your vision, live the Good Life.
+      </p>
+      <a href="#caps" class="btn-primary">Shop the Collection</a>
+      <div class="about-stats">
+        <div><p class="stat-n">3</p><p class="stat-l">Colorways</p></div>
+        <div><p class="stat-n">SS26</p><p class="stat-l">Season</p></div>
+        <div><p class="stat-n">100%</p><p class="stat-l">Premium</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOOKBOOK -->
+<section id="lookbook">
+  <div class="sec-header reveal">
+    <div>
+      <p class="sec-label">SS 2026</p>
+      <h2 class="sec-title">LOOKBOOK</h2>
+    </div>
+    <span class="view-all">Full Campaign</span>
+  </div>
+  <div class="lookbook-grid reveal">
+    <div class="look-item" style="background:#0f1f14;">
+      <div class="look-cap" style="width:75%;">
+        <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" width="100%">
+          <ellipse cx="115" cy="175" rx="105" ry="12" fill="#0a1a0f"/>
+          <rect x="30" y="50" width="220" height="130" rx="6" fill="#1a3d26"/>
+          <rect x="30" y="30" width="220" height="28" rx="4" fill="#142e1e"/>
+          <line x1="150" y1="30" x2="150" y2="175" stroke="#0f2218" stroke-width="1.5" opacity=".5"/>
+          <rect x="65" y="75" width="110" height="75" rx="4" fill="#0a1f10" opacity=".8"/>
+          <rect x="67" y="77" width="106" height="71" rx="3" stroke="#888" stroke-width="1.5" fill="none" opacity=".6"/>
+          <text x="120" y="115" text-anchor="middle" font-family="serif" font-size="19" font-weight="bold" fill="white" opacity=".9">GOOD</text>
+          <text x="120" y="137" text-anchor="middle" font-family="serif" font-size="19" font-weight="bold" fill="white" opacity=".9">LIFE</text>
+          <circle cx="60" cy="170" r="4" fill="#c8c8c8" opacity=".7"/><circle cx="85" cy="173" r="4" fill="#c8c8c8" opacity=".7"/><circle cx="110" cy="174" r="4" fill="#c8c8c8" opacity=".7"/><circle cx="135" cy="174" r="4" fill="#c8c8c8" opacity=".7"/><circle cx="158" cy="173" r="4" fill="#c8c8c8" opacity=".7"/>
+        </svg>
+      </div>
+      <div class="look-overlay">
+        <p class="look-tag">Look 01</p>
+        <p class="look-name">Forest Green Cap</p>
+      </div>
+    </div>
+    <div class="look-item" style="background:#1a0f06;">
+      <div class="look-inner">
+        <svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg" width="100%">
+          <path d="M40 60 L20 95 L50 105 L50 200 L150 200 L150 105 L180 95 L160 60 L130 72 L130 60 L70 60 L70 72 Z" fill="#8b5e3c"/>
+          <path d="M70 60 L90 80 L100 68 L110 80 L130 60" fill="#7a5235"/>
+          <circle cx="100" cy="100" r="4" fill="#6b4829"/><circle cx="100" cy="122" r="4" fill="#6b4829"/><circle cx="100" cy="144" r="4" fill="#6b4829"/><circle cx="100" cy="166" r="4" fill="#6b4829"/>
+          <text x="64" y="95" font-family="Impact" font-size="15" fill="white" opacity=".9" letter-spacing="1">GOOD LIFE</text>
+          <g opacity=".6" transform="translate(35,120) scale(0.38)"><line x1="40" y1="200" x2="40" y2="80" stroke="white" stroke-width="3"/><path d="M40 80 Q10 50 -10 30" stroke="white" stroke-width="2" fill="none"/><path d="M40 80 Q70 45 85 20" stroke="white" stroke-width="2" fill="none"/><path d="M40 90 Q5 70 -15 60" stroke="white" stroke-width="2" fill="none"/><path d="M40 90 Q75 65 90 50" stroke="white" stroke-width="2" fill="none"/></g>
+        </svg>
+      </div>
+      <div class="look-overlay">
+        <p class="look-tag">Look 02</p>
+        <p class="look-name">Brown Packet Shirt</p>
+      </div>
+    </div>
+    <div class="look-item" style="background:#1a0013;">
+      <div class="look-cap" style="width:75%;">
+        <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" width="100%">
+          <ellipse cx="115" cy="175" rx="105" ry="12" fill="#6b0040"/>
+          <rect x="30" y="50" width="220" height="130" rx="6" fill="#e91e8c"/>
+          <rect x="30" y="30" width="220" height="28" rx="4" fill="#c0167a"/>
+          <line x1="150" y1="30" x2="150" y2="175" stroke="#9c0f60" stroke-width="1.5" opacity=".5"/>
+          <rect x="65" y="75" width="110" height="75" rx="4" fill="rgba(0,0,0,.4)"/>
+          <rect x="67" y="77" width="106" height="71" rx="3" stroke="#ffaadd" stroke-width="1.5" fill="none" opacity=".7"/>
+          <text x="120" y="115" text-anchor="middle" font-family="serif" font-size="19" font-weight="bold" fill="white">GOOD</text>
+          <text x="120" y="137" text-anchor="middle" font-family="serif" font-size="19" font-weight="bold" fill="white">LIFE</text>
+          <circle cx="60" cy="170" r="4" fill="#e8e8e8" opacity=".8"/><circle cx="85" cy="173" r="4" fill="#e8e8e8" opacity=".8"/><circle cx="110" cy="174" r="4" fill="#e8e8e8" opacity=".8"/><circle cx="135" cy="174" r="4" fill="#e8e8e8" opacity=".8"/><circle cx="158" cy="173" r="4" fill="#e8e8e8" opacity=".8"/>
+        </svg>
+      </div>
+      <div class="look-overlay">
+        <p class="look-tag">Look 03</p>
+        <p class="look-name">Hot Pink Cap</p>
+      </div>
+    </div>
+    <div class="look-item" style="background:#080808;">
+      <div class="look-inner">
+        <svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg" width="100%">
+          <path d="M40 60 L20 95 L50 105 L50 200 L150 200 L150 105 L180 95 L160 60 L130 72 L130 60 L70 60 L70 72 Z" fill="#1a1a1a"/>
+          <path d="M70 60 L90 80 L100 68 L110 80 L130 60" fill="#111"/>
+          <circle cx="100" cy="100" r="4" fill="#333"/><circle cx="100" cy="122" r="4" fill="#333"/><circle cx="100" cy="144" r="4" fill="#333"/><circle cx="100" cy="166" r="4" fill="#333"/>
+          <text x="55" y="95" font-family="Impact" font-size="15" fill="none" stroke="white" stroke-width=".8" letter-spacing="2">GOOD LIFE</text>
+          <g opacity=".5" transform="translate(35,120) scale(0.38)"><line x1="40" y1="200" x2="40" y2="80" stroke="white" stroke-width="3"/><path d="M40 80 Q10 50 -10 30" stroke="white" stroke-width="2" fill="none"/><path d="M40 80 Q70 45 85 20" stroke="white" stroke-width="2" fill="none"/></g>
+          <!-- back Vision text -->
+          <text x="100" y="155" text-anchor="middle" font-family="cursive" font-size="18" fill="white" opacity=".4">Vision</text>
+        </svg>
+      </div>
+      <div class="look-overlay">
+        <p class="look-tag">Look 04</p>
+        <p class="look-name">Black Shirt — Front & Back</p>
+      </div>
+    </div>
+    <div class="look-item" style="background:#0d0d0d;">
+      <div class="look-inner">
+        <svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg" width="100%">
+          <path d="M40 60 L20 95 L50 105 L50 200 L150 200 L150 105 L180 95 L160 60 L130 72 L130 60 L70 60 L70 72 Z" fill="#f0f0f0"/>
+          <path d="M70 60 L90 80 L100 68 L110 80 L130 60" fill="#e0e0e0"/>
+          <circle cx="100" cy="100" r="4" fill="#ccc"/><circle cx="100" cy="122" r="4" fill="#ccc"/><circle cx="100" cy="144" r="4" fill="#ccc"/>
+          <text x="60" y="95" font-family="Impact" font-size="15" fill="none" stroke="#222" stroke-width="1.5" letter-spacing="1">GOOD LIFE</text>
+          <text x="100" y="155" text-anchor="middle" font-family="cursive" font-size="18" fill="#333" opacity=".6">Vision</text>
+        </svg>
+      </div>
+      <div class="look-overlay">
+        <p class="look-tag">Look 05</p>
+        <p class="look-name">White Shirt — Clean Edition</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <p class="sec-label reveal">Stay Connected</p>
+  <h2 class="reveal">JOIN THE<br/><span>GOODLIFE</span></h2>
+  <p class="reveal">Get first access to new drops, exclusive offers and events. Wear your vision — before anyone else.</p>
+  <div class="email-form reveal">
+    <input type="email" placeholder="Enter your email"/>
+    <button>Subscribe</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <p class="footer-brand-name">GOODLIFE</p>
+      <p class="footer-brand-tag">Wear Your Vision</p>
+      <p class="footer-desc">Premium streetwear crafted for those who live life on their own terms. Paradise Collection SS 2026.</p>
+    </div>
+    <div>
+      <p class="footer-col-title">Shop</p>
+      <ul class="footer-links">
+        <li><a href="#">Cadet Caps</a></li>
+        <li><a href="#">Packet Shirts</a></li>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Lookbook</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Info</p>
+      <ul class="footer-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Sizing Guide</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Follow</p>
+      <ul class="footer-links">
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">TikTok</a></li>
+        <li><a href="#">Twitter / X</a></li>
+        <li><a href="#">WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 GOODLIFE. All rights reserved.</span>
+    <span class="footer-credit">Designed by ZugoTheArtist · CGZ 2026</span>
+    <span>Privacy · Terms</span>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✓ Added to cart!</div>
+
+<script>
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if(e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 80);
+  });
+}, {threshold: 0.1}).observe ? reveals.forEach(el => {
+  new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, {threshold: 0.1}).observe(el);
+}) : reveals.forEach(el => el.classList.add('visible'));
+
+// Add to cart
+let cartCount = 0;
+function addToCart(btn) {
+  cartCount++;
+  document.querySelector('.cart-btn').textContent = `Bag (${cartCount})`;
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2500);
+  btn.textContent = '✓ Added!';
+  btn.style.background = 'var(--gold)';
+  btn.style.borderColor = 'var(--gold)';
+  btn.style.color = 'var(--dark)';
+  setTimeout(() => {
+    btn.textContent = 'Add to Cart';
+    btn.style.background = '';
+    btn.style.borderColor = '';
+    btn.style.color = '';
+  }, 2000);
+}
+
+// Color dot switching
+document.querySelectorAll('.color-dots').forEach(group => {
+  group.querySelectorAll('.dot').forEach(dot => {
+    dot.addEventListener('click', () => {
+      group.querySelectorAll('.dot').forEach(d => d.classList.remove('active'));
+      dot.classList.add('active');
+    });
+  });
+});
+</script>
+</body>
+</html>
